@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
@@ -7,7 +7,7 @@
     <title>Nusa &amp; Spice | Dapur Rempah Nusantara di Jl. Raya Binong</title>
     <meta name="description"
         content="Nusa & Spice — dapur rempah Nusantara di Jl. Raya Binong No. 30. Rendang, soto, sate, dan hidangan khas berbagai daerah. Pesan atau reservasi meja lewat WhatsApp.">
-    <meta name="theme-color" content="#E8731F">
+    <meta name="theme-color" content="#241812">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Nusa & Spice">
     <meta property="og:description"
@@ -101,6 +101,11 @@
         <symbol id="i-close" viewBox="0 0 24 24">
             <path d="M18 6 6 18M6 6l12 12" />
         </symbol>
+        <symbol id="i-ig" viewBox="0 0 24 24">
+            <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+            <path d="M17.5 6.5h.01" />
+        </symbol>
     </svg>
 
     <header class="appbar">
@@ -109,8 +114,9 @@
                     id="burgerIc">
                     <use href="#i-menu" />
                 </svg></button>
-            <nav id="nav"><a href="#tentang">Tentang</a><a href="#menu">Menu</a><a href="#galeri">Galeri</a><a
-                    href="#reservasi">Reservasi</a><a href="#kontak">Kontak</a></nav>
+            <nav id="nav"><a href="#tentang">Tentang</a><a href="#menu">Menu</a><a href="#promo"
+                    class="nav-promo">Promo</a><a href="#galeri">Galeri</a><a href="#reservasi">Reservasi</a><a
+                    href="#kontak">Kontak</a></nav>
             <a class="brand" href="#beranda">
                 <span class="hi">Halo, pecinta rasa</span>
                 <img src="logo/logo-nusa-spice-terang.svg" alt="Nusa & Spice" width="210" height="56">
@@ -343,9 +349,44 @@
 
     <footer>
         <div class="wrap foot">
-            <img src="logo/logo-nusa-spice-terang.svg" alt="Nusa & Spice" class="foot-logo" width="180" height="48">
-            <div id="soc"></div>
-            <p>© <span id="yr"></span> Nusa &amp; Spice. Semua hak dilindungi.</p>
+            <div class="foot-top">
+                <div class="foot-brand">
+                    <img src="logo/logo-nusa-spice-terang.svg" alt="Nusa & Spice" class="foot-logo" width="180"
+                        height="48">
+                    <p class="foot-tag">Dapur rempah Nusantara di Jl. Raya Binong. Resep turun-temurun dengan bumbu
+                        segar setiap pagi untuk kehangatan keluarga.</p>
+                </div>
+                <div class="foot-col">
+                    <h4>Jelajahi</h4>
+                    <nav class="foot-nav" aria-label="Navigasi footer">
+                        <a href="#beranda">Beranda</a>
+                        <a href="#menu">Menu Pilihan</a>
+                        <a href="#promo">Promo Paket</a>
+                        <a href="#tentang">Tentang Kami</a>
+                        <a href="#galeri">Galeri</a>
+                        <a href="#reservasi">Reservasi</a>
+                    </nav>
+                </div>
+                <div class="foot-col">
+                    <h4>Kunjungi &amp; Ikuti</h4>
+                    <ul class="foot-meta">
+                        <li><svg class="ic">
+                                <use href="#i-pin" />
+                            </svg><span>Jl. Raya Binong No. 30</span></li>
+                        <li><svg class="ic">
+                                <use href="#i-clock" />
+                            </svg><span>Setiap hari, 10.00 – 22.00 WIB</span></li>
+                        <li><svg class="ic">
+                                <use href="#i-phone" />
+                            </svg><a href="tel:+62895338079080">0895-3380-79080</a></li>
+                    </ul>
+                    <div id="soc"></div>
+                </div>
+            </div>
+            <div class="foot-bottom">
+                <p>© <span id="yr"></span> Nusa &amp; Spice. Semua hak dilindungi.</p>
+                <span class="foot-note">Masakan Nusantara · Hangat di meja keluarga</span>
+            </div>
         </div>
     </footer>
 

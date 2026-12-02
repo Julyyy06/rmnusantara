@@ -531,4 +531,9 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#lb").classList.
 if(TESTIMONIALS.length){$("#ulasan").hidden=false;$("#tg").innerHTML=TESTIMONIALS.map(t=>`<div class="tc"><div class="stars">${STAR.repeat(t.bintang||5)}</div><p>${esc(t.teks)}</p><b>${esc(t.nama)}</b></div>`).join("")}
 $("#map").src="https://www.google.com/maps?q="+encodeURIComponent(CONFIG.mapsQuery)+"&output=embed";
 $("#wafab").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Halo Nusa & Spice, saya ingin bertanya.");
-$("#soc").innerHTML=[["Instagram",CONFIG.instagram],["TikTok",CONFIG.tiktok],["Facebook",CONFIG.facebook]].filter(x=>x[1]).map(x=>`<a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a>`).join("");
+const igUser=(CONFIG.instagram||"").replace(/\/+$/,"").split("/").pop();
+$("#soc").innerHTML=[
+  ["Instagram",CONFIG.instagram,igUser?`<svg class="ic"><use href="#i-ig"/></svg><span>@${esc(igUser)}</span>`:"Instagram"],
+  ["TikTok",CONFIG.tiktok,"TikTok"],
+  ["Facebook",CONFIG.facebook,"Facebook"]
+].filter(x=>x[1]).map(x=>`<a href="${x[1]}" target="_blank" rel="noopener" aria-label="${x[0]}">${x[2]}</a>`).join("");

@@ -100,12 +100,13 @@ h2{font-size:clamp(1.45rem,4vw,2rem);margin:6px 0 20px}
   #nav.open a:nth-child(1){transition-delay:.04s}#nav.open a:nth-child(2){transition-delay:.08s}
   #nav.open a:nth-child(3){transition-delay:.12s}#nav.open a:nth-child(4){transition-delay:.16s}
   #nav.open a:nth-child(5){transition-delay:.2s}
+  #nav .nav-promo{display:none}
 }
 @media(min-width:901px){
   .bar{grid-template-columns:1fr auto 1fr}
   .burger{display:none}
-  #nav{display:flex;justify-self:start;gap:22px;align-items:center}
-  #nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.93rem;transition:color .2s}
+  #nav{display:flex;justify-self:start;gap:clamp(12px,1.5vw,20px);align-items:center}
+  #nav a{color:var(--ink);text-decoration:none;font-weight:500;font-size:clamp(.86rem,1vw,.93rem);white-space:nowrap;transition:color .2s}
   #nav a:hover{color:var(--accent)}
 }
 #nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.98rem;padding:9px 4px}
@@ -314,15 +315,25 @@ h2{font-size:clamp(1.45rem,4vw,2rem);margin:6px 0 20px}
 .tc b{font-size:.9rem}
 
 /* ---------- Form reservasi ---------- */
-form{display:grid;gap:13px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px;
+form{display:grid;gap:14px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:22px;
   max-width:600px;box-shadow:var(--shadow)}
 label{font-size:.82rem;font-weight:600;display:grid;gap:6px;color:var(--muted)}
 input,select,textarea{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;
-  padding:12px 14px;font:500 .93rem 'DM Sans',sans-serif;width:100%}
+  padding:12px 14px;font:500 .93rem 'DM Sans',sans-serif;width:100%;min-height:46px}
 input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#rsv button[type="submit"]{justify-self:center;justify-content:center;width:auto;min-width:220px;padding:13px 32px;margin-top:4px}
 .ok{background:var(--soft);border:1.5px solid var(--accent);border-radius:14px;padding:14px;font-size:.9rem}
 .ok a{color:var(--accent);font-weight:700}
+@media(min-width:760px){
+  #rsv{max-width:100%;padding:28px;grid-template-columns:repeat(6,1fr);gap:16px}
+  #rsv>.two{display:contents}
+  #rsv>label{grid-column:span 3}
+  #rsv>.two:nth-child(2)>label:first-child{grid-column:span 3}
+  #rsv>.two:nth-child(2)>label:last-child{grid-column:span 2}
+  #rsv>.two:nth-child(3)>label{grid-column:span 2}
+  #rsv button[type="submit"],#rsv .ok{grid-column:1/-1}
+}
 
 /* ---------- Kontak ---------- */
 .info{display:grid;grid-template-columns:1fr;gap:12px}
@@ -334,17 +345,46 @@ input:focus,select:focus{outline:2px solid var(--accent);outline-offset:1px;bord
 .map{width:100%;height:280px;border:1px solid var(--line);border-radius:20px;margin-top:16px;box-shadow:var(--shadow)}
 
 /* ---------- Footer ---------- */
-footer{border-top:1px solid var(--line);padding:30px 0 26px;margin-top:20px}
-.foot{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-.foot-logo{height:40px;width:auto}
+footer{background:var(--surface);border-top:1px solid var(--line);padding:40px 0 26px;margin-top:28px;position:relative}
+footer::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,transparent,var(--accent),var(--accent-2),var(--accent),transparent);opacity:.65}
+.foot{display:flex;flex-direction:column;gap:26px}
+.foot-top{display:grid;grid-template-columns:1fr;gap:26px;align-items:start}
+@media(min-width:760px){.foot-top{grid-template-columns:1.35fr .95fr 1.15fr;gap:32px}}
+.foot-brand{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.foot-logo{height:44px;width:auto;display:block}
+.foot-tag{margin:0;color:var(--muted);font-size:.86rem;line-height:1.6;max-width:34ch}
 /* Logo memakai teks cokelat gelap — balikkan warnanya di tema gelap */
 :root[data-theme="dark"] .foot-logo,:root[data-theme="dark"] .brand img{filter:invert(1) hue-rotate(180deg) brightness(1.05)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .foot-logo,
   :root:not([data-theme="light"]) .brand img{filter:invert(1) hue-rotate(180deg) brightness(1.05)}}
-#soc{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}
-#soc a{color:var(--accent);font-weight:600;font-size:.88rem;text-decoration:none}
-#soc a:hover{text-decoration:underline}
-.foot p{margin:0;color:var(--muted);font-size:.82rem}
+.foot-col h4{font-family:'Playfair Display',Georgia,serif;font-size:1rem;margin:0 0 12px;color:var(--ink)}
+.foot-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px}
+.foot-nav a{color:var(--muted);text-decoration:none;font-size:.86rem;font-weight:500;transition:color .2s}
+.foot-nav a:hover{color:var(--accent)}
+.foot-meta{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
+.foot-meta li{display:flex;align-items:center;gap:9px;color:var(--muted);font-size:.85rem}
+.foot-meta .ic{width:16px;height:16px;color:var(--accent);flex:none}
+.foot-meta a{color:var(--ink);font-weight:600;text-decoration:none;transition:color .2s}
+.foot-meta a:hover{color:var(--accent)}
+#soc{display:flex;gap:10px;flex-wrap:wrap}
+#soc a{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:var(--soft);
+  border:1px solid var(--line);color:var(--accent);font-weight:700;font-size:.82rem;text-decoration:none;
+  transition:background .2s,color .2s,border-color .2s,transform .15s}
+#soc a .ic{width:16px;height:16px}
+#soc a:hover{background:var(--accent);color:var(--on-accent);border-color:var(--accent);transform:translateY(-1px)}
+.foot-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;
+  padding-top:18px;border-top:1px solid var(--line)}
+.foot-bottom p{margin:0;color:var(--muted);font-size:.82rem}
+.foot-note{color:var(--muted);font-size:.8rem;font-weight:500}
+@media(max-width:759px){
+  .foot-brand{align-items:center;text-align:center}
+  .foot-col{text-align:center}
+  .foot-nav{max-width:280px;margin:0 auto;text-align:left}
+  .foot-meta{justify-items:center}
+  #soc{justify-content:center}
+  .foot-bottom{justify-content:center;text-align:center}
+}
 
 /* ---------- Keranjang (drawer) ---------- */
 .ov{position:fixed;inset:0;background:rgba(30,16,6,.5);opacity:0;pointer-events:none;transition:.25s;z-index:30}
@@ -442,13 +482,13 @@ footer{border-top:1px solid var(--line);padding:30px 0 26px;margin-top:20px}
 }
 @media(max-width:480px){
   .wrap{padding:0 14px}
-  #bell{display:none}
   .bar{min-height:60px;gap:8px}
-  .icon-btn,.theme-btn{width:40px;height:40px;border-radius:12px}
-  .icon-btn .ic,.theme-btn svg{width:18px;height:18px}
-  .brand{min-width:0;max-width:calc(100vw - 124px)}
-  .brand img{height:42px;max-width:100%;object-fit:contain}
-  .brand .hi{font-size:.72rem;font-weight:700;color:var(--accent);letter-spacing:.01em;display:block;white-space:nowrap;line-height:1.2}
+  .acts{gap:6px}
+  .icon-btn,.theme-btn{width:38px;height:38px;border-radius:12px}
+  .icon-btn .ic,.theme-btn svg{width:17px;height:17px}
+  .brand{min-width:0;max-width:100%}
+  .brand img{height:38px;max-width:100%;object-fit:contain}
+  .brand .hi{font-size:.7rem;font-weight:700;color:var(--accent);letter-spacing:.01em;display:block;white-space:nowrap;line-height:1.2}
   .searchrow{padding-bottom:10px}
   .search{padding:0 14px}
   .search input{padding:10px 0;font-size:.88rem}
@@ -479,10 +519,11 @@ footer{border-top:1px solid var(--line);padding:30px 0 26px;margin-top:20px}
 @media(max-width:360px){
   .wrap{padding:0 10px}
   .bar{gap:6px;min-height:56px}
-  .icon-btn,.theme-btn{width:36px;height:36px;border-radius:10px}
+  .acts{gap:5px}
+  .icon-btn,.theme-btn{width:34px;height:34px;border-radius:10px}
   .icon-btn .ic,.theme-btn svg{width:16px;height:16px}
-  .brand img{height:36px}
-  .brand .hi{font-size:.66rem;display:block}
+  .brand img{height:34px}
+  .brand .hi{font-size:.64rem;display:block}
   .cats{gap:8px;padding:8px 10px 12px;margin:-6px -10px 4px}
   .chip{width:58px;font-size:.7rem}
   .chip-thumb{width:48px;height:48px}
