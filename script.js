@@ -41,10 +41,12 @@ $("#tabs").innerHTML=cs.map(c=>`<button class="chip ${c===cat?"on":""}" data-c="
 const tags=m=>{const l=m.s?["Habis"]:[].concat(m.t||[]);
 return l.length?`<span class="badge ${l[0]==="Terlaris"?"alt":l[0]==="Baru"?"new":""}">${l[0]}</span>`:""};
 
+const matchesQuery=(m,q)=>(m.n+" "+m.d+" "+m.c).toLowerCase().includes(q);
+
 // ===== Kartu menu (layout aplikasi) =====
 function menu(){const q=$("#q").value.trim().toLowerCase();
 const base=cat==="Favorit"?MENU.filter(m=>favs[m.id]):MENU.filter(m=>cat==="Semua"||m.c===cat);
-const l=base.filter(m=>(m.n+m.d).toLowerCase().includes(q));
+const l=base.filter(m=>matchesQuery(m,q));
 const msg=cat==="Favorit"?"Belum ada menu favorit. Ketuk ikon hati pada kartu menu untuk menyimpannya.":"Menu tidak ditemukan. Coba kata kunci lain.";
 $("#grid").innerHTML=l.length?l.map(m=>`<article class="card${m.s?" out":""}">
 <div class="thumb">${tags(m)}<button class="fav${favs[m.id]?" on":""}" data-fav="${m.id}" aria-label="Simpan ${m.n}" aria-pressed="${!!favs[m.id]}">${HEART}</button>
@@ -240,36 +242,117 @@ if($("#printLabel"))$("#printLabel").textContent=n?"Cetak Struk":(lastOrder?"Cet
 const drawer=open=>{$("#drawer").classList.toggle("on",open);$("#ov").classList.toggle("on",open)};
 
 $("#tabs").onclick=e=>{const c=e.target.closest(".chip")?.dataset.c;if(c){cat=c;tabs();refreshGrid()}};
+if($("#showAll"))$("#showAll").onclick=e=>{e.preventDefault();cat="Semua";if($("#q"))$("#q").value="";closeSearchDrop();tabs();refreshGrid()};
 // Pencarian di header: perbarui hasil + tampilkan jumlah yang ditemukan
 function updateSearchCount(){
   const box=$("#searchCount"),q=$("#q").value.trim();
   if(!box)return;
   if(!q){box.hidden=true;box.textContent="";return}
-  const n=MENU.filter(m=>(cat==="Semua"||m.c===cat)&&(m.n+m.d).toLowerCase().includes(q.toLowerCase())).length;
+  const n=MENU.filter(m=>(cat==="Favorit"?favs[m.id]:(cat==="Semua"||m.c===cat))&&matchesQuery(m,q.toLowerCase())).length;
   box.hidden=false;
   box.textContent=n?`${n} menu ditemukan untuk “${q}”`:`Tidak ada menu untuk “${q}”`;
 }
 // Perbarui daftar menu TANPA membuat halaman meloncat.
-// Jika bagian menu sudah berada di ATAS area pandang, mengubah tingginya akan
-// menggeser seluruh konten yang sedang dilihat — itulah penyebab halaman
-// terlihat "naik sendiri" saat menekan backspace. Posisi konten lalu dijaga tetap.
-// Kalau menu masih terlihat/belum terlewati, biarkan aliran normal (tanpa koreksi).
+// Jika bagian menu sudah berada di atas area pandang (atau di balik appbar lengket)
+// maupun ketika promo di bawahnya sudah masuk separuh atas layar, posisi konten di bawah
+// menu dijaga tetap agar mengetik/backspace tidak membuat halaman meloncat.
 function refreshGrid(){
   const menuEl=document.getElementById("menu"),anchor=document.getElementById("promo");
   if(!menuEl||!anchor){menu();updateSearchCount();return}
-  const above=menuEl.getBoundingClientRect().bottom<=0;
+  const headerBottom=$(".appbar")?.getBoundingClientRect().bottom||0;
+  const menuRect=menuEl.getBoundingClientRect();
   const y0=anchor.getBoundingClientRect().top;
+  const anchorBelow=(menuRect.bottom<=headerBottom)||(menuRect.top<headerBottom&&y0<=window.innerHeight*0.85);
   menu();updateSearchCount();
-  if(!above)return;
+  if(!anchorBelow)return;
   const diff=anchor.getBoundingClientRect().top-y0;
   if(!diff)return;
-  const de=document.documentElement,prev=de.style.scrollBehavior;
-  de.style.scrollBehavior="auto";           // jangan ikut animasi smooth
-  window.scrollBy(0,diff);
-  de.style.scrollBehavior=prev;
+  try{window.scrollBy({top:diff,left:0,behavior:"instant"})}
+  catch(e){window.scrollBy(0,diff)}
 }
-$("#q").oninput=refreshGrid;
-$("#q").onsearch=refreshGrid;
+
+// ===== Dropdown pilihan cepat saat mengetik di pencarian =====
+const searchDrop=$("#searchDrop"),qInput=$("#q");
+let searchActiveIdx=-1;
+function hlQuery(text,q){
+  const s=String(text);if(!q)return esc(s);
+  const i=s.toLowerCase().indexOf(q.toLowerCase());
+  if(i===-1)return esc(s);
+  return esc(s.slice(0,i))+"<mark>"+esc(s.slice(i,i+q.length))+"</mark>"+esc(s.slice(i+q.length));
+}
+function closeSearchDrop(){
+  if(!searchDrop)return;
+  searchDrop.hidden=true;searchDrop.innerHTML="";searchActiveIdx=-1;
+  if(qInput)qInput.setAttribute("aria-expanded","false");
+}
+function renderSearchDrop(){
+  if(!searchDrop||!qInput)return;
+  const raw=qInput.value.trim(),q=raw.toLowerCase();
+  if(!q){closeSearchDrop();return}
+  const np=$("#notes");if(np&&!np.hidden)toggleNotes(false);
+  const matches=MENU.filter(m=>matchesQuery(m,q));
+  searchDrop.innerHTML=matches.length?matches.map(m=>`<div class="s-item" role="option" data-id="${m.id}" tabindex="-1">
+<img src="${m.img}" alt="" loading="lazy">
+<div class="s-info"><b>${hlQuery(m.n,raw)}</b><small>${esc(m.c)} · ${rp(m.p)}</small></div>
+<button type="button" class="s-add" data-add="${m.id}" aria-label="Tambah ${esc(m.n)} ke keranjang"${m.s?" disabled":""}>+</button>
+</div>`).join(""):`<div class="s-empty">Menu “${esc(raw)}” tidak ditemukan.</div>`;
+  searchDrop.hidden=false;searchActiveIdx=-1;
+  qInput.setAttribute("aria-expanded","true");
+}
+function pickSearchMenu(id){
+  const m=MENU.find(x=>x.id==id);if(!m)return;
+  qInput.value=m.n;cat="Semua";tabs();refreshGrid();closeSearchDrop();
+  const menuEl=document.getElementById("menu");
+  if(menuEl){
+    const topEdge=$(".appbar")?.getBoundingClientRect().bottom||0;
+    const r=menuEl.getBoundingClientRect();
+    if(r.top<topEdge-20||r.top>window.innerHeight*0.6)menuEl.scrollIntoView({behavior:"smooth",block:"start"});
+  }
+}
+if(searchDrop){
+  searchDrop.onclick=e=>{
+    const addBtn=e.target.closest(".s-add");
+    if(addBtn){
+      e.stopPropagation();
+      const id=addBtn.dataset.add;
+      const wasEmpty=!Object.keys(cart).length;
+      cart[id]=(cart[id]||0)+1;render();
+      const m=MENU.find(x=>x.id==id);if(m)toast(m.n+" ditambahkan");
+      if(wasEmpty&&m)addNote({i:"i-bag",t:"Keranjang terisi",d:m.n+" siap dipesan. Selesaikan pesanan lewat WhatsApp.",go:"#menu"});
+      return;
+    }
+    const item=e.target.closest(".s-item");
+    if(item)pickSearchMenu(item.dataset.id);
+  };
+}
+qInput.oninput=()=>{refreshGrid();renderSearchDrop()};
+qInput.onsearch=()=>{refreshGrid();renderSearchDrop()};
+qInput.onfocus=()=>{if(qInput.value.trim())renderSearchDrop()};
+qInput.onkeydown=e=>{
+  if(!searchDrop||searchDrop.hidden)return;
+  const items=[...searchDrop.querySelectorAll(".s-item")];
+  if(e.key==="ArrowDown"&&items.length){
+    e.preventDefault();
+    searchActiveIdx=(searchActiveIdx+1)%items.length;
+    items.forEach((el,i)=>el.classList.toggle("on",i===searchActiveIdx));
+    items[searchActiveIdx].scrollIntoView({block:"nearest"});
+  }else if(e.key==="ArrowUp"&&items.length){
+    e.preventDefault();
+    searchActiveIdx=(searchActiveIdx-1+items.length)%items.length;
+    items.forEach((el,i)=>el.classList.toggle("on",i===searchActiveIdx));
+    items[searchActiveIdx].scrollIntoView({block:"nearest"});
+  }else if(e.key==="Enter"){
+    e.preventDefault();
+    if(searchActiveIdx>=0&&items[searchActiveIdx])pickSearchMenu(items[searchActiveIdx].dataset.id);
+    else{
+      closeSearchDrop();
+      const menuEl=document.getElementById("menu");
+      if(menuEl)menuEl.scrollIntoView({behavior:"smooth",block:"start"});
+    }
+  }else if(e.key==="Escape"){
+    closeSearchDrop();
+  }
+};
 $("#grid").onclick=e=>{
 const f=e.target.closest(".fav");
 if(f){const id=f.dataset.fav;favs[id]=!favs[id];f.classList.toggle("on",favs[id]);
@@ -387,14 +470,14 @@ $("#notesList").innerHTML=notes.length?notes.map(n=>`<li class="note${n.read?" r
 const notesPanel=$("#notes"),bell=$("#bell");
 function toggleNotes(f){const open=f===undefined?notesPanel.hidden:f;
 notesPanel.hidden=!open;bell.setAttribute("aria-expanded",open);if(open)paintNotes()}
-bell.onclick=e=>{e.stopPropagation();toggleNotes()};
+bell.onclick=e=>{e.stopPropagation();closeSearchDrop();toggleNotes()};
 notesPanel.onclick=e=>e.stopPropagation();
 $("#notesList").onclick=e=>{const li=e.target.closest(".note");if(!li)return;
 const n=notes.find(x=>x.id==li.dataset.id);if(n){n.read=true;saveNotes();paintNotes();
 const t=n.go&&document.getElementById(n.go.slice(1));
 if(t)t.scrollIntoView({behavior:"smooth",block:"start"});toggleNotes(false)}};
 $("#readAll").onclick=()=>{notes.forEach(n=>n.read=true);saveNotes();paintNotes();toast("Semua notifikasi ditandai sudah dibaca")};
-document.addEventListener("click",()=>{if(!notesPanel.hidden)toggleNotes(false)});
+document.addEventListener("click",e=>{if(!notesPanel.hidden)toggleNotes(false);if(!e.target.closest("#searchBox"))closeSearchDrop()});
 paintNotes();
 
 /* ===== Cetak struk ===== */
@@ -441,7 +524,7 @@ tabs();menu();render();renderPromoList();
 // ===== Fitur tambahan =====
 // Isi ulasan ASLI pelanggan di sini agar bagian "Ulasan" muncul. Contoh: {nama:"Budi",teks:"Enak sekali!",bintang:5}
 const TESTIMONIALS=[{nama:"Budi",teks:"Rendangnya empuk dan bumbunya terasa.",bintang:5},{nama:"Sari",teks:"Tempatnya nyaman untuk makan bersama keluarga.",bintang:5}];
-$("#gal").innerHTML=[1,2,5,7,8,14].map(i=>MENU.find(m=>m.id==i)).map(m=>`<button class="gi" data-s="${m.img}" aria-label="Perbesar ${m.n}"><img src="${m.img}" alt="${m.n}" loading="lazy"></button>`).join("");
+$("#gal").innerHTML=MENU.filter(m=>m.img).map(m=>`<button class="gi" data-s="${m.img}" aria-label="Perbesar ${m.n}"><img src="${m.img}" alt="${m.n}" loading="lazy"></button>`).join("");
 $("#gal").onclick=e=>{const b=e.target.closest(".gi");if(b){$("#lbi").src=b.dataset.s;$("#lb").classList.add("on")}};
 $("#lb").onclick=()=>$("#lb").classList.remove("on");
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#lb").classList.remove("on");drawer(false)}});

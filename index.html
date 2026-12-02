@@ -130,12 +130,16 @@
             </div>
         </div>
         <div class="wrap searchrow">
-            <label class="search">
-                <svg class="ic">
-                    <use href="#i-search" />
-                </svg>
-                <input id="q" type="search" placeholder="Cari menu favorit Anda…" aria-label="Cari menu">
-            </label>
+            <div class="search-box" id="searchBox">
+                <label class="search">
+                    <svg class="ic">
+                        <use href="#i-search" />
+                    </svg>
+                    <input id="q" type="search" placeholder="Cari menu favorit Anda…" aria-label="Cari menu"
+                        autocomplete="off" aria-autocomplete="list" aria-controls="searchDrop" aria-expanded="false">
+                </label>
+                <div class="search-drop" id="searchDrop" role="listbox" aria-label="Pilihan menu" hidden></div>
+            </div>
         </div>
     </header>
 
@@ -221,7 +225,7 @@
             <div class="wrap">
                 <div class="cats" id="tabs"></div>
                 <div class="sec-head">
-                    <h2>Menu Pilihan</h2><a class="link" href="#galeri">Lihat Semua <svg class="ic arr">
+                    <h2>Menu Pilihan</h2><a class="link" href="#menu" id="showAll">Lihat Semua <svg class="ic arr">
                             <use href="#i-arrow" />
                         </svg></a>
                 </div>
