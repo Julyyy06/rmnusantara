@@ -98,6 +98,10 @@
             <path d="M5 12h14" />
             <path d="m12 5 7 7-7 7" />
         </symbol>
+        <symbol id="i-up" viewBox="0 0 24 24">
+            <path d="M12 19V5" />
+            <path d="m5 12 7-7 7 7" />
+        </symbol>
         <symbol id="i-close" viewBox="0 0 24 24">
             <path d="M18 6 6 18M6 6l12 12" />
         </symbol>
@@ -114,13 +118,12 @@
                     id="burgerIc">
                     <use href="#i-menu" />
                 </svg></button>
+            <a class="brand" href="#beranda">
+                <img src="logo/logo-nusa-spice-terang.svg" alt="Nusa & Spice" width="210" height="56">
+            </a>
             <nav id="nav"><a href="#tentang">Tentang</a><a href="#menu">Menu</a><a href="#promo"
                     class="nav-promo">Promo</a><a href="#galeri">Galeri</a><a href="#reservasi">Reservasi</a><a
                     href="#kontak">Kontak</a></nav>
-            <a class="brand" href="#beranda">
-                <span class="hi">Halo, pecinta rasa</span>
-                <img src="logo/logo-nusa-spice-terang.svg" alt="Nusa & Spice" width="210" height="56">
-            </a>
             <div class="acts">
                 <button class="icon-btn" id="bell" aria-label="Notifikasi" aria-expanded="false"><svg class="ic">
                         <use href="#i-bell" />
@@ -154,6 +157,7 @@
         <!-- ===== Banner promo (carousel) ===== -->
         <section class="hero" id="beranda">
             <div class="wrap">
+                <p class="hero-greet"><span>Halo, pecinta rasa</span></p>
                 <div class="carousel" id="carousel">
                     <div class="slides" id="slides">
                         <article class="slide" style="background-image:url('images/hero.webp')">
@@ -202,7 +206,7 @@
                                 <circle cx="17" cy="17" r="3" />
                                 <path d="M9 17h5M4 7h9l3 6M15 5h3l2 4" />
                             </svg></span>
-                        <div><b>Pengiriman Cepat</b><small>30–40 menit</small></div>
+                        <div><b>Pengiriman Cepat</b><small>25–35 menit</small></div>
                     </div>
                     <div class="feat"><span class="fi"><svg viewBox="0 0 24 24">
                                 <path d="M12 3 5 6v6c0 4.2 3 7.5 7 9 4-1.5 7-4.8 7-9V6l-7-3z" />
@@ -340,7 +344,8 @@
                         <h3><svg class="ic">
                                 <use href="#i-phone" />
                             </svg>Telepon</h3>
-                        <p><a href="tel:+62895338079080" class="lnk">0895-3380-79080</a></p>
+                        <p><a href="https://wa.me/62895338079080?text=Halo%20Nusa%20%26%20Spice%2C%20saya%20ingin%20bertanya."
+                                class="lnk wa-link" target="_blank" rel="noopener">0895-3380-79080</a></p>
                     </div>
                 </div><iframe class="map" id="map" title="Peta lokasi Nusa & Spice" loading="lazy"></iframe>
             </div>
@@ -378,7 +383,8 @@
                             </svg><span>Setiap hari, 10.00 – 22.00 WIB</span></li>
                         <li><svg class="ic">
                                 <use href="#i-phone" />
-                            </svg><a href="tel:+62895338079080">0895-3380-79080</a></li>
+                            </svg><a href="https://wa.me/62895338079080?text=Halo%20Nusa%20%26%20Spice%2C%20saya%20ingin%20bertanya."
+                                class="wa-link" target="_blank" rel="noopener">0895-3380-79080</a></li>
                     </ul>
                     <div id="soc"></div>
                 </div>
@@ -419,9 +425,12 @@
         </div>
     </aside>
     <div class="lb" id="lb"><img id="lbi" alt=""></div>
+    <button class="totop" id="toTop" type="button" aria-label="Kembali ke atas" title="Kembali ke atas"><svg class="ic">
+            <use href="#i-up" />
+        </svg></button>
     <a class="wafab" id="wafab" target="_blank" rel="noopener" aria-label="Chat WhatsApp"><svg class="ic">
             <use href="#i-chat" />
-        </svg>Chat WhatsApp</a>
+        </svg><span>Chat WhatsApp</span></a>
 
     <nav class="tabbar" aria-label="Navigasi utama">
         <a href="#beranda" class="tb on"><svg viewBox="0 0 24 24">

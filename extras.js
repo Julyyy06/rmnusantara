@@ -100,4 +100,13 @@ if("IntersectionObserver" in window&&tbs.length){
   }),{rootMargin:"-45% 0px -50% 0px"});
   ["beranda","menu","promo","kontak"].forEach(id=>{const el=document.getElementById(id);if(el)so.observe(el)});
 }
+
+// ===== Tombol kembali ke atas =====
+const toTop=$("#toTop");
+if(toTop){
+  const syncTop=()=>toTop.classList.toggle("on",window.scrollY>360);
+  window.addEventListener("scroll",syncTop,{passive:true});
+  syncTop();
+  toTop.onclick=()=>window.scrollTo({top:0,behavior:reduce?"auto":"smooth"});
+}
 })();

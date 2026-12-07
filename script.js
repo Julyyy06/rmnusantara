@@ -530,7 +530,9 @@ $("#lb").onclick=()=>$("#lb").classList.remove("on");
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){$("#lb").classList.remove("on");drawer(false)}});
 if(TESTIMONIALS.length){$("#ulasan").hidden=false;$("#tg").innerHTML=TESTIMONIALS.map(t=>`<div class="tc"><div class="stars">${STAR.repeat(t.bintang||5)}</div><p>${esc(t.teks)}</p><b>${esc(t.nama)}</b></div>`).join("")}
 $("#map").src="https://www.google.com/maps?q="+encodeURIComponent(CONFIG.mapsQuery)+"&output=embed";
-$("#wafab").href="https://wa.me/"+WA+"?text="+encodeURIComponent("Halo Nusa & Spice, saya ingin bertanya.");
+const WA_ASK="https://wa.me/"+WA+"?text="+encodeURIComponent("Halo Nusa & Spice, saya ingin bertanya.");
+$("#wafab").href=WA_ASK;
+document.querySelectorAll(".wa-link").forEach(a=>{a.href=WA_ASK});
 const igUser=(CONFIG.instagram||"").replace(/\/+$/,"").split("/").pop();
 $("#soc").innerHTML=[
   ["Instagram",CONFIG.instagram,igUser?`<svg class="ic"><use href="#i-ig"/></svg><span>@${esc(igUser)}</span>`:"Instagram"],
